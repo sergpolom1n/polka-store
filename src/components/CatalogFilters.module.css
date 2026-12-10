@@ -1,0 +1,111 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e4ded4;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(36, 33, 29, 0.06);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #57534e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0;
+}
+
+.search,
+.priceInput,
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d6cfc3;
+  border-radius: 8px;
+  background: #fbfaf7;
+  font-size: 15px;
+  color: #24211d;
+}
+
+.search:focus-visible,
+.priceInput:focus-visible,
+.select:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 1px;
+}
+
+.genreList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #3f3f46;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  width: 16px;
+  height: 16px;
+  accent-color: #b98a44;
+  cursor: pointer;
+}
+
+.priceRow {
+  display: flex;
+  gap: 12px;
+}
+
+.priceLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  font-size: 13px;
+  color: #57534e;
+}
+
+.priceInput {
+  font-variant-numeric: tabular-nums;
+}
+
+.reset {
+  padding: 10px 12px;
+  border: 1px solid #24211d;
+  border-radius: 8px;
+  background: transparent;
+  color: #24211d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: #24211d;
+  color: #f5f1ea;
+}
+
+.reset:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 2px;
+}

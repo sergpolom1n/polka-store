@@ -1,0 +1,182 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e4ded4;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(36, 33, 29, 0.06);
+}
+
+.coverLink {
+  display: block;
+  text-decoration: none;
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  aspect-ratio: 3 / 4;
+  padding: 18px;
+  color: #f7f4ee;
+}
+
+.coverAuthor {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.coverTitle {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #c2410c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.outOfStock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #3f3f46;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.titleLink {
+  color: #24211d;
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  color: #b98a44;
+  text-decoration: underline;
+}
+
+.titleLink:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 2px;
+}
+
+.author {
+  margin: 0;
+  font-size: 14px;
+  color: #57534e;
+}
+
+.genres {
+  margin: 0;
+  font-size: 12px;
+  color: #8a8377;
+}
+
+.rating {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.price {
+  font-size: 19px;
+  font-weight: 700;
+  color: #24211d;
+}
+
+.oldPrice {
+  font-size: 14px;
+  color: #9a9285;
+  text-decoration: line-through;
+}
+
+.addButton {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #24211d;
+  color: #f5f1ea;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background: #b98a44;
+  color: #24211d;
+}
+
+.addButton:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 2px;
+}
+
+.cartActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: #f3efe7;
+  border-radius: 8px;
+}
+
+.cartActions .addButton {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 14px;
+}
+
+.inCart {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3f6212;
+}
+
+.stockNote {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #78716c;
+}
