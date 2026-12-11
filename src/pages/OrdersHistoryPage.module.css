@@ -1,0 +1,94 @@
+.title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  color: #24211d;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #78716c;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.orderCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid #e4ded4;
+  border-radius: 12px;
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.orderId {
+  font-size: 16px;
+  font-weight: 700;
+  color: #24211d;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.orderId:hover {
+  color: #b98a44;
+  text-decoration: underline;
+}
+
+.orderDate {
+  font-size: 13px;
+  color: #78716c;
+}
+
+.orderMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.metaItem {
+  font-size: 14px;
+  color: #57534e;
+}
+
+.metaTotal {
+  font-size: 18px;
+  font-weight: 700;
+  color: #24211d;
+}
+
+.detailsLink {
+  padding: 8px 16px;
+  border: 1px solid #24211d;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #24211d;
+  text-decoration: none;
+}
+
+.detailsLink:hover {
+  background: #24211d;
+  color: #f5f1ea;
+}
+
+.detailsLink:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 2px;
+}

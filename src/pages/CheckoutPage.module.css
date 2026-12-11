@@ -1,0 +1,164 @@
+.title {
+  margin: 0 0 20px;
+  font-size: 28px;
+  color: #24211d;
+}
+
+.emptyCart {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e4ded4;
+  border-radius: 12px;
+  color: #57534e;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 640px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e4ded4;
+  border-radius: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #57534e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0;
+}
+
+.required {
+  color: #c2410c;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d6cfc3;
+  border-radius: 8px;
+  background: #fbfaf7;
+  font-size: 15px;
+  color: #24211d;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 1px;
+}
+
+.inputInvalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radioRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.radioLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #d6cfc3;
+  border-radius: 8px;
+  background: #fbfaf7;
+  font-size: 15px;
+  color: #3f3f46;
+  cursor: pointer;
+}
+
+.radioLabel:has(input:checked) {
+  border-color: #b98a44;
+  background: #fdf8ef;
+  font-weight: 600;
+}
+
+.radioLabel input {
+  width: 16px;
+  height: 16px;
+  accent-color: #b98a44;
+  cursor: pointer;
+}
+
+.total {
+  margin: 0;
+  padding: 12px 14px;
+  background: #f3efe7;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #57534e;
+}
+
+.total strong {
+  font-size: 18px;
+  color: #24211d;
+}
+
+.submit {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #24211d;
+  color: #f5f1ea;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: #b98a44;
+  color: #24211d;
+}
+
+.submit:disabled {
+  background: #a8a29e;
+  cursor: not-allowed;
+}
+
+.submit:focus-visible {
+  outline: 2px solid #b98a44;
+  outline-offset: 2px;
+}
+
+.blocked {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9a3412;
+}
