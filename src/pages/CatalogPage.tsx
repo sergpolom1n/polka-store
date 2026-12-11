@@ -83,7 +83,8 @@ export function CatalogPage() {
   const filteredBooks = useMemo(() => filterAndSortBooks(books, filters), [books, filters]);
 
   const handleFiltersChange = (next: Partial<CatalogFiltersState>) => {
-    const merged: CatalogFiltersState = { ...filters, ...next };
+    const current = readFilters(new URLSearchParams(window.location.search));
+    const merged: CatalogFiltersState = { ...current, ...next };
     const isSearchUpdate = typeof next.query === 'string';
     setSearchParams(buildSearchParams(merged), { replace: isSearchUpdate });
   };
