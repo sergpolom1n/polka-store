@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import styles from './Layout.module.css';
 
 export function Layout() {

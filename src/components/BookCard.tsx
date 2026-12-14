@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import { calcDiscountPercent } from '../domain/catalog';
 import { formatPrice } from '../domain/format';
 import { MAX_ITEM_QUANTITY } from '../domain/cart';

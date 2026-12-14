@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import { formatOrderDate, formatPrice } from '../domain/format';
 import styles from './OrderPage.module.css';
 

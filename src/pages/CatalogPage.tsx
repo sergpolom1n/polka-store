@@ -4,7 +4,7 @@ import { BookCard } from '../components/BookCard';
 import { CatalogFilters } from '../components/CatalogFilters';
 import { EmptyState } from '../components/EmptyState';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import { filterAndSortBooks } from '../domain/catalog';
 import { GENRES, CatalogFiltersState, Genre, SortOption } from '../domain/types';
 import styles from './CatalogPage.module.css';

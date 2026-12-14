@@ -1,10 +1,11 @@
 import { FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import { validateCheckoutForm } from '../domain/checkout';
 import { formatPrice } from '../domain/format';
 import { CheckoutFormErrors, CheckoutFormInput, DeliveryMethod } from '../domain/types';
+import { CheckoutTextField } from '../components/CheckoutTextField';
 import styles from './CheckoutPage.module.css';
 
 const EMPTY_FORM: CheckoutFormInput = {
@@ -16,57 +17,6 @@ const EMPTY_FORM: CheckoutFormInput = {
   address: '',
   comment: '',
 };
-
-interface FieldProps {
-  id: string;
-  label: string;
-  value: string;
-  error?: string;
-  type?: string;
-  required?: boolean;
-  placeholder?: string;
-  maxLength?: number;
-  onChange: (value: string) => void;
-}
-
-function TextField({
-  id,
-  label,
-  value,
-  error,
-  type = 'text',
-  required = false,
-  placeholder,
-  maxLength,
-  onChange,
-}: FieldProps) {
-  const errorId = `${id}-error`;
-  return (
-    <div className={styles.field}>
-      <label className={styles.label} htmlFor={id}>
-        {label}
-        {required && <span className={styles.required}> *</span>}
-      </label>
-      <input
-        id={id}
-        type={type}
-        className={`${styles.input} ${error ? styles.inputInvalid : ''}`}
-        value={value}
-        placeholder={placeholder}
-        maxLength={maxLength}
-        required={required}
-        aria-invalid={error ? 'true' : undefined}
-        aria-describedby={error ? errorId : undefined}
-        onChange={(event) => onChange(event.target.value)}
-      />
-      {error && (
-        <p id={errorId} className={styles.error} role="alert">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function CheckoutPage() {
   useDocumentTitle('Оформление заказа — Полка');
@@ -107,7 +57,7 @@ export function CheckoutPage() {
         <p className={styles.emptyCart}>Корзина пуста — добавьте книги перед оформлением.</p>
       ) : (
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <TextField
+          <CheckoutTextField
             id="checkout-name"
             label="Имя"
             value={form.name}
@@ -117,7 +67,7 @@ export function CheckoutPage() {
             placeholder="Иван Иванов"
             onChange={(value) => updateField('name', value)}
           />
-          <TextField
+          <CheckoutTextField
             id="checkout-email"
             label="Электронная почта"
             type="email"
@@ -127,7 +77,7 @@ export function CheckoutPage() {
             placeholder="ivan@example.ru"
             onChange={(value) => updateField('email', value)}
           />
-          <TextField
+          <CheckoutTextField
             id="checkout-phone"
             label="Телефон"
             type="tel"
@@ -166,7 +116,7 @@ export function CheckoutPage() {
 
           {form.deliveryMethod === 'delivery' && (
             <>
-              <TextField
+              <CheckoutTextField
                 id="checkout-city"
                 label="Город"
                 value={form.city}
@@ -176,7 +126,7 @@ export function CheckoutPage() {
                 placeholder="Москва"
                 onChange={(value) => updateField('city', value)}
               />
-              <TextField
+              <CheckoutTextField
                 id="checkout-address"
                 label="Адрес доставки"
                 value={form.address}

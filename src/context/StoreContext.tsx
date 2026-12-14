@@ -1,30 +1,10 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
-import {
-  Book,
-  CartLine,
-  CartSummary,
-  CheckoutFormInput,
-  Order,
-  PersistedCartItem,
-} from '../domain/types';
+import { ReactNode, useMemo, useState } from 'react';
+import { CheckoutFormInput, Order, PersistedCartItem } from '../domain/types';
 import { buildCartLines, calcCartSummary, clampQuantity } from '../domain/cart';
 import { createOrder } from '../domain/checkout';
 import { getCatalogBooks } from '../storage/catalogStorage';
 import { loadCart, loadOrders, saveCart, saveOrders } from '../storage/browserStorage';
-
-interface StoreContextValue {
-  books: readonly Book[];
-  cartLines: CartLine[];
-  cartSummary: CartSummary;
-  orders: Order[];
-  addToCart: (productId: string, quantity?: number) => void;
-  updateCartQuantity: (productId: string, quantity: number) => void;
-  removeFromCart: (productId: string) => void;
-  submitOrder: (input: CheckoutFormInput) => Order | null;
-  getOrderById: (id: string) => Order | undefined;
-}
-
-const StoreContext = createContext<StoreContextValue | null>(null);
+import { StoreContext, StoreContextValue } from './StoreContextState';
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [persistedCart, setPersistedCart] = useState<PersistedCartItem[]>(() => loadCart());
@@ -55,6 +35,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   };
 
   const updateCartQuantity = (productId: string, quantity: number) => {
+    const book = books.find((item) => item.id === productId);
+    if (!book?.inStock) {
+      return;
+    }
     const nextQuantity = clampQuantity(quantity);
     const nextCart = persistedCart.map((item) =>
       item.productId === productId ? { ...item, quantity: nextQuantity } : item,
@@ -93,12 +77,4 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
-}
-
-export function useStore(): StoreContextValue {
-  const context = useContext(StoreContext);
-  if (!context) {
-    throw new Error('useStore должен использоваться внутри StoreProvider');
-  }
-  return context;
 }

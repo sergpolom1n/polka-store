@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useStore } from '../context/StoreContext';
+import { useStore } from '../context/useStore';
 import { formatPrice } from '../domain/format';
 import { MAX_ITEM_QUANTITY, MIN_ITEM_QUANTITY } from '../domain/cart';
 import styles from './CartPage.module.css';
